@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#ecebe7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Uniwa"><link rel="manifest" href="manifest.json">
 <title>Uniwa</title><meta name="claude:search" content="A tap-to-play sound field: touching the light grey page pours soft glowing lights that each play a short sound. No buttons; just play. Like a toy synth or ambient sound garden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--wave:#1b1b1d;--veil:rgba(230,229,225,.55);--card:rgba(246,245,242,.82);--card2:#f4f3ef}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -142,11 +142,11 @@ body.dockaway .meta,body.dockaway .head{opacity:0;pointer-events:none}.meta,.hea
 #neck,#threads{display:none!important}#newBtn{display:none!important}</style>
 <style>
 .meta,#tray,#bars,#scale,#rndBtn,#fadeBtn,#newBtn,#clear,#dock,#trash,#seed,#say,#guide{display:none!important}
-#uw{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 18px) 22px 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:50;font-family:-apple-system,system-ui,sans-serif}
-#uw b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:#2a2a30}
-#uw a{pointer-events:auto;font-size:13px;color:#2a2a30;text-decoration:none;border:1px solid rgba(40,40,48,.35);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#uw{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 34px) 24px 0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:50}
+#uw b{font:400 46px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;color:#1d1d22;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 42px rgba(255,255,255,.7),0 0 2px rgba(255,255,255,.9)}
+#uw a{pointer-events:auto;font:italic 400 17px/1.2 'Instrument Serif',Georgia,serif;color:rgba(29,29,34,.62);text-decoration:none;text-shadow:0 0 14px rgba(255,255,255,.9)}
 #uwh{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 64px);text-align:center;font:15px -apple-system,system-ui,sans-serif;color:rgba(40,40,48,.55);pointer-events:none;z-index:50;transition:opacity 1.2s}
-#uwf{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);text-align:center;font:11px -apple-system,system-ui,sans-serif;color:rgba(40,40,48,.45);z-index:50}
+#uwf{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);text-align:center;font:12px 'Inter Tight',-apple-system,system-ui,sans-serif;color:rgba(40,40,48,.45);z-index:50}
 #uwf a{color:inherit}
 </style>
 </head>
@@ -1016,9 +1016,9 @@ function memberFromDraft(d,target){let img=null;try{const e=EL.find(x=>x.id===ta
  document.getElementById('xMove').onclick=()=>{const d={name:e.name,buf:e.buf||sliceBuf(trim.buf,trim.a,trim.b),raw:e.raw,tune:e.tune||0,srcRaw:e.srcRaw,srcA:e.srcA,srcB:e.srcB};
   openPicker(id=>{IDB.del(e.id);const gi=EL.indexOf(e);if(gi>=0)EL.splice(gi,1);if(pig>=EL.length)pig=0;memberFromDraft(d,id);},false,e.id);};},50);};}
 </script>
-<div id="uw"><b>Uniwa</b><a href="#" onclick="return false">Coming to the App Store</a></div>
+<div id="uw"><b>Uniwa</b><a href="#" onclick="return false">soon on iPhone</a></div>
 <div id="uwh">Touch anywhere</div>
-<div id="uwf">© UNIWA LLC · <a href="about.html">About</a></div>
+<div id="uwf">© Uniwa LLC · <a href="about.html">About</a></div>
 <script>addEventListener('pointerdown',()=>{const h=document.getElementById('uwh');if(h)h.style.opacity=0},{once:true})</script>
 </body>
 </html>
