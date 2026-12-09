@@ -288,7 +288,21 @@ function addBlob(e,x,y,r){if(B.length>=16){const old=B.find(b=>!b.dying&&!b.grab
  const b={born:performance.now(),e,x,y,vx:0,vy:0,r,tr:r,sq:0,sqv:0,dx:1,dy:0,grab:null,glow:0,dying:false,last:0};B.push(b);return b;}
 function kick(b,amt,ang){b.sqv+=amt;if(ang!=null){b.dx=Math.cos(ang);b.dy=Math.sin(ang);}}
 function dissolve(b){if(b.dying)return;b.dying=true;b.grab=null;haptic('soft');ripple(b.x,b.y,.6);}
-(function seed(){const [cx,cy]=center(),R=maxR();(()=>{const ix=EL.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]];}return ix.slice(0,3).map((k,i)=>[k,[.62,.66,.58][i]]);})().forEach(([k,d],i)=>{const a=-Math.PI/2+i*TAU/3+.25;addBlob(EL[k],cx+Math.cos(a)*R*d,cy+Math.sin(a)*R*d,clamp(W*.085,30,52)*rnd(.85,1.2));});})();
+(function seed(){const [cx,cy]=center(),R=maxR();
+ /* a different opening picture each time: a few lights of different elements and very different sizes, some touching so they melt */
+ const ix=EL.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]];}
+ const s=clamp(W*.085,30,52),BIG=1.7,MID=1.05,SM=.6,a0=Math.random()*TAU;
+ const comps=[
+  ()=>[[0,0,BIG],[.42,a0,MID],[.5,a0+1.1,SM],[.62,a0+2.6,SM],[.7,a0+4.2,MID*.8]],
+  ()=>{const o=[];for(let i=0;i<6;i++){const t=i/5;o.push([.75*(t-.5)*2,a0,[BIG,MID,SM,MID*.8,SM*.8,SM][i],t]);}return o;},
+  ()=>[[.18,a0,BIG*.9],[.18,a0+Math.PI,BIG*.8],[.72,a0+.9,SM],[.8,a0+2.4,SM*.8],[.66,a0+4,SM*.9]],
+  ()=>[[.55,a0,BIG],[.12,a0+2,SM],[.35,a0+3,MID],[.72,a0+4.4,SM*.7],[.6,a0+1.5,SM],[.3,a0+5.2,SM*.8],[.78,a0+2.6,MID*.7]]];
+ const pick=comps[Math.floor(Math.random()*comps.length)]();
+ pick.forEach((p,i)=>{if(i>=ix.length)return;let x,y;
+  if(p.length===4){/* a gentle curve across the field */const t=p[3];x=cx+Math.cos(a0)*R*p[0]*.9+Math.sin(t*Math.PI)*R*.25*Math.cos(a0+Math.PI/2);y=cy+Math.sin(a0)*R*p[0]*.9+Math.sin(t*Math.PI)*R*.25*Math.sin(a0+Math.PI/2);}
+  else{x=cx+Math.cos(p[1])*R*p[0];y=cy+Math.sin(p[1])*R*p[0];}
+  addBlob(EL[ix[i]],x,y,s*p[2]*rnd(.9,1.1));});})();
+
 const RP=[];function ripple(x,y,amp){RP.push({x,y,r:0,amp:amp||1});if(RP.length>4)RP.shift();}
 
 /* ================= audio ================= */
@@ -532,7 +546,7 @@ let last=performance.now();
 /*UW_RESPAWN*/(function(){let lastS=performance.now(),want=3+Math.floor(Math.random()*3);
 setInterval(()=>{if(document.hidden)return;const live=B.filter(b=>!b.dying).length;const now=performance.now();
  if(live>=want||now-lastS<1800)return;if(B.some(b=>b.grab))return;
- const e=EL[Math.floor(Math.random()*EL.length)];const m=46;
+ const on=new Set(B.filter(b=>!b.dying).map(b=>b.e.id));const free=EL.filter(x=>!on.has(x.id));const pool=free.length?free:EL;const e=pool[Math.floor(Math.random()*pool.length)];const m=46;
  const x=rnd(PM+m,W-PM-m),y=rnd(PM+TOPPAD+m,H-DOCK-10);
  const b=addBlob(e,x,y,2);b.tr=clamp(W*.07,26,46)*rnd(.6,1.5);b.born=now;
  lastS=now;want=3+Math.floor(Math.random()*3);},700);})();
