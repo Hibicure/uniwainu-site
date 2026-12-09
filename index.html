@@ -185,7 +185,7 @@ const DOTS=0;const NIGHT=0;
 function blobName(b){if(b.ls)return String(b.ls.name).toLowerCase();const id=b.e.id,v=b.v!=null?b.v:(VAR[id]||0),nm=VN[id]&&VN[id][v];return nm?String(nm).toLowerCase():nameOf(id);}
 function nameOf(id){const e=EL.find(e=>e.id===id);return e?e.name:id;}
 const EL=[
- {id:'fire',c:'#ff7448',oct:57,name:'Fire',spec:'EMBER SMOKE'},
+ {id:'fire',c:'#ff8434',oct:57,name:'Fire',spec:'EMBER SMOKE'},
  {id:'aqua',c:'#4a9bff',oct:57,name:'Water',spec:'DEEP WATER'},
  {id:'volt',c:'#f5cf4c',oct:69,name:'Thunder',spec:'STORM FILAMENT'},
  {id:'leaf',c:'#46d19b',oct:69,name:'Leaf',spec:'GLACIER ALGAE'},
@@ -227,12 +227,12 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
   float ang=atan(lq.y,lq.x),fi=float(i);float wob=1.+jg*(.14*cos(4.*ang)*(.75+.25*sin(uT*6.+fi))+.16*cos(2.*ang)*sin(uT*7.+fi*1.7));float d=length(lq)*.6/wob,k=kk;vec3 c=uC[i];
   float body=exp(-d*d*.95),halo=exp(-d*d*.15),core=exp(-d*d*9.),edge=exp(-pow((d-.85)/.22,2.));
   vec3 rimC=mix(c,vec3(.72,.86,1.),.45);vec3 v=mix(c*1.08,rimC,smoothstep(.35,1.5,d));
-  if(k<.5){vec2 h=lq-vec2(0.,.3);v=mix(v,vec3(.55,.04,.12),exp(-dot(h,h)*3.)*.35);v=mix(v,vec3(1.,.86,.58),exp(-dot(lq+vec2(0.,.12),lq+vec2(0.,.12))*2.6)*.4);v=mix(v,vec3(1.,.62,.45),exp(-pow((d-.75)/.28,2.))*.3);}
+  if(k<.5){v=mix(vec3(1.,.5,.15),vec3(1.,.68,.52),smoothstep(.45,1.45,d));v=mix(v,vec3(1.,.82,.42),exp(-d*d*1.6)*.55);v=mix(v,vec3(1.,.95,.8),exp(-d*d*6.)*.45);}
   else if(k<1.5){float sw=.5+.5*sin(ang*2.+d*5.-uT*.6);v=mix(v,vec3(.2,.78,.95),sw*body*.4);v=mix(v,vec3(.93,.98,1.),exp(-dot(lq-vec2(.2,-.08),lq-vec2(.2,-.08))*5.)*.75);}
-  else if(k<2.5){float st=pow(.5+.5*cos(ang*12.),5.)*exp(-d*d*9.);v=mix(v,vec3(1.,.93,.45),exp(-d*d*2.)*.6);v=mix(v,vec3(1.,.22,.12),clamp(st*1.4+exp(-d*d*14.)*.8,0.,1.));}
-  else if(k<3.5){float th=pow(.5+.5*sin((lq.x+lq.y*.6)*9.+sin(lq.y*6.+uT*.4)*1.5),6.)*body;v=mix(v,vec3(.08,.42,.2),th*.45);v=mix(v,vec3(.8,1.,.75),core*.5);}
+  else if(k<2.5){float st=pow(.5+.5*cos(ang*12.),5.)*exp(-d*d*9.);v=mix(v,vec3(1.,.95,.55),exp(-d*d*2.)*.6);v=mix(v,vec3(1.,.99,.88),exp(-d*d*7.)*.45);}
+  else if(k<3.5){float th=pow(.5+.5*sin((lq.x+lq.y*.6)*9.+sin(lq.y*6.+uT*.4)*1.5),6.)*body;v=mix(v,vec3(.78,1.,.9),exp(-d*d*2.4)*.55);}
   else if(k<4.5){v=mix(v,vec3(.86,.88,1.),exp(-d*d*2.6)*.5);}
-  else if(k<5.5){v=mix(v,vec3(1.,.76,.88),edge*.55);v=mix(v,vec3(.92,.05,.5),exp(-d*d*6.)*.85);}
+  else if(k<5.5){v=mix(v,vec3(1.,.76,.88),edge*.55);v=mix(v,vec3(1.,.88,.95),exp(-d*d*5.)*.4);}
   else{v=mix(v,vec3(1.),exp(-d*d*3.5)*.3);}
   v=mix(v,vec3(1.),core*.1);
   float fr=b.z*(1.+gw*.8),ax=abs(q.x)/fr,ay=abs(q.y)/fr;
