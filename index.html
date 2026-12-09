@@ -500,12 +500,12 @@ function step(dt){if(DOCK!==DOCK_T||TOPS!==TOPS_T){DOCK+=(DOCK_T-DOCK)*.16*dt;TO
    const sp=Math.hypot(b.vx,b.vy);if(hit!==null&&sp>2.5){kick(b,-Math.min(.5,sp*.04),hit);if(snd(b,80))playB(b,deg2midi(b.e.oct,degOf(b)),sp/18,b.x,10);}}
   b.sqv+=-.13*b.sq*dt;b.sqv*=Math.pow(.9,dt);b.sq+=b.sqv*dt;b.glow*=Math.pow(.95,dt);
   const sp=Math.hypot(b.vx,b.vy);if(sp>.6&&!(g&&g.mode!=='drag')){b.dx=b.vx/sp;b.dy=b.vy/sp;}}
- for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(a.dying||b.dying||a.sink||b.sink)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r+b.r)*.78;
+ for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(a.dying||b.dying||a.sink||b.sink)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r+b.r)*.92;
   /* grazes count too: brushing past another light gives a soft "pon" */
   if(d<(a.r+b.r)*1.02&&!(a.grab&&b.grab)){const rs=Math.hypot(b.vx-a.vx,b.vy-a.vy);if(rs>.7){if(!a.uid)a.uid=++UIDN;if(!b.uid)b.uid=++UIDN;const key=a.uid<b.uid?a.uid+'_'+b.uid:b.uid+'_'+a.uid,nw=performance.now();if(nw-(GH.get(key)||0)>320){GH.set(key,nw);const v=Math.min(.85,.32+rs/8),ang=Math.atan2(dy,dx);kick(a,.12+v*.2,ang);kick(b,.12+v*.2,ang);a.glow=Math.max(a.glow,.6);b.glow=Math.max(b.glow,.6);if(snd(a,70))playB(a,deg2midi(a.e.oct,degOf(a)),v,a.x,6);if(snd(b,70))playB(b,deg2midi(b.e.oct,degOf(b)+2),v*.85,b.x,6);}}}
   if(d<(a.r+b.r)*.95&&!a.grab&&!b.grab&&Math.hypot(b.vx-a.vx,b.vy-a.vy)<.6){const k=Math.min(1,.035*dt),mx=(a.vx+b.vx)/2,my=(a.vy+b.vy)/2;a.vx+=(mx-a.vx)*k;a.vy+=(my-a.vy)*k;b.vx+=(mx-b.vx)*k;b.vy+=(my-b.vy)*k;}
-  if(d<m){const nx=dx/d,ny=dy/d,ov=(m-d)*.12*dt,fa=a.grab?0:b.grab?1:.5,fb=b.grab?0:a.grab?1:.5;a.x-=nx*ov*fa*2;a.y-=ny*ov*fa*2;b.x+=nx*ov*fb*2;b.y+=ny*ov*fb*2;
-   const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<-2.2){if(!a.grab){a.vx+=nx*rv*.5;a.vy+=ny*rv*.5;}if(!b.grab){b.vx-=nx*rv*.5;b.vy-=ny*rv*.5;}
+  if(d<m){const nx=dx/d,ny=dy/d,ov=(m-d)*.22*dt,fa=a.grab?0:b.grab?1:.5,fb=b.grab?0:a.grab?1:.5;a.x-=nx*ov*fa*2;a.y-=ny*ov*fa*2;b.x+=nx*ov*fb*2;b.y+=ny*ov*fb*2;
+   const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<-.8){/* a real bounce: both lights fly apart, and the one held in the hand sends the other away harder */const e=a.grab||b.grab?1.7:.9;if(!a.grab){a.vx+=nx*rv*e;a.vy+=ny*rv*e;}if(!b.grab){b.vx-=nx*rv*e;b.vy-=ny*rv*e;}
     kick(a,.25,Math.atan2(ny,nx));kick(b,.25,Math.atan2(ny,nx));a.glow=b.glow=.8;ripple((a.x+b.x)/2,(a.y+b.y)/2,.5);
     if(snd(a,90)&&snd(b,0)){const dd=degOf(a);{const hv=Math.min(1,.35+(-rv)/9);playB(a,deg2midi(a.e.oct,dd),hv,a.x,8);playB(b,deg2midi(b.e.oct,dd+2),hv,b.x,8);}}}}}
  if(beamOn){const prev=beamA;beamA+=TAU*dt/60/PERIOD;if(beamA>Math.PI)beamA-=TAU;
