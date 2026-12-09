@@ -185,15 +185,15 @@ const DOTS=0;const NIGHT=0;
 function blobName(b){if(b.ls)return String(b.ls.name).toLowerCase();const id=b.e.id,v=b.v!=null?b.v:(VAR[id]||0),nm=VN[id]&&VN[id][v];return nm?String(nm).toLowerCase():nameOf(id);}
 function nameOf(id){const e=EL.find(e=>e.id===id);return e?e.name:id;}
 const EL=[
- {id:'fire',c:'#ff8434',oct:57,name:'Fire',spec:'EMBER SMOKE'},
- {id:'aqua',c:'#4a9bff',oct:57,name:'Water',spec:'DEEP WATER'},
- {id:'volt',c:'#f5cf4c',oct:69,name:'Thunder',spec:'STORM FILAMENT'},
- {id:'leaf',c:'#46d19b',oct:69,name:'Leaf',spec:'GLACIER ALGAE'},
- {id:'void',c:'#ab86ff',oct:45,name:'Void',spec:'MOON DUST'},
- {id:'bloom',c:'#ff6fb1',oct:57,name:'Bloom',spec:'PETAL NECTAR'},
- {id:'ice',c:'#9fd8ff',oct:69,name:'Ice',spec:'GLACIER GLASS'},
- {id:'earth',c:'#ffa27a',oct:45,name:'Earth',spec:'RIVER CLAY'},
- {id:'metal',c:'#c9d0ff',oct:57,name:'Metal',spec:'TEMPLE BRONZE'},
+ {id:'fire',c:'#ff7a1f',oct:57,name:'Fire',spec:'EMBER SMOKE'},
+ {id:'aqua',c:'#3d8bff',oct:57,name:'Water',spec:'DEEP WATER'},
+ {id:'volt',c:'#ffd83a',oct:69,name:'Thunder',spec:'STORM FILAMENT'},
+ {id:'leaf',c:'#10e89a',oct:69,name:'Leaf',spec:'GLACIER ALGAE'},
+ {id:'void',c:'#c9b8ff',oct:45,name:'Void',spec:'MOON DUST'},
+ {id:'bloom',c:'#ff7fbf',oct:57,name:'Bloom',spec:'PETAL NECTAR'},
+ {id:'ice',c:'#8fd0ff',oct:69,name:'Ice',spec:'GLACIER GLASS'},
+ {id:'earth',c:'#ffa77a',oct:45,name:'Earth',spec:'RIVER CLAY'},
+ {id:'metal',c:'#d8ecff',oct:57,name:'Metal',spec:'TEMPLE BRONZE'},
  {id:'wind',c:'#8fe3cf',oct:57,name:'Wind',spec:'MOUNTAIN AIR'}];
 const rgb=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
 const SCALES=[{n:'mPNT',i:[0,3,5,7,10]},{n:'MPNT',i:[0,2,4,7,9]},{n:'HIRA',i:[0,2,3,7,8]},{n:'LYD',i:[0,2,4,6,7,9,11]}];
@@ -210,6 +210,17 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float rbox(vec2 p,vec2 c,vec2 h,float r){vec2 q=abs(p-c)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 vec3 scr(vec3 a,vec3 b){return 1.-(1.-a)*(1.-b);}
+void pal3(float k,out vec3 K,out vec3 B,out vec3 R){
+ if(k<.5){K=vec3(1.,.95,.86);B=vec3(1.,.48,.12);R=vec3(1.,.44,.63);}
+ else if(k<1.5){K=vec3(.9,.96,1.);B=vec3(.24,.55,1.);R=vec3(1.,.7,.85);}
+ else if(k<2.5){K=vec3(1.,.98,.9);B=vec3(1.,.85,.23);R=vec3(1.,.54,.78);}
+ else if(k<3.5){K=vec3(.75,.91,1.);B=vec3(.06,.91,.6);R=vec3(.49,.78,1.);}
+ else if(k<4.5){K=vec3(.96,.98,1.);B=vec3(.79,.72,1.);R=vec3(.66,.86,1.);}
+ else if(k<5.5){K=vec3(1.,.89,.42);B=vec3(1.,.5,.75);R=vec3(1.,.69,.85);}
+ else if(k<6.5){K=vec3(.18,.89,.66);B=vec3(.56,.82,1.);R=vec3(.84,.94,1.);}
+ else if(k<7.5){K=vec3(1.,.94,.88);B=vec3(1.,.65,.48);R=vec3(1.,.56,.53);}
+ else if(k<8.5){K=vec3(1.);B=vec3(.85,.93,1.);R=vec3(.62,.78,1.);}
+ else{K=vec3(.94,1.,.97);B=vec3(.56,.89,.81);R=vec3(.49,.78,1.);}}
 void main(){vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
  vec2 pc=uPanel.xy+uPanel.zw*.5;float sd=rbox(p,pc,uPanel.zw*.5,uPR);
  vec3 page=mix(vec3(.93,.928,.92),vec3(.045,.045,.05),uNight)*(1.-exp(-max(sd,0.)/(18.*uDpr))*.14);
@@ -227,16 +238,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
   float ang=atan(lq.y,lq.x),fi=float(i);float wob=1.+jg*(.14*cos(4.*ang)*(.75+.25*sin(uT*6.+fi))+.16*cos(2.*ang)*sin(uT*7.+fi*1.7));float d=length(lq)*.6/wob,k=kk;vec3 c=uC[i];
   float body=exp(-d*d*.95),halo=exp(-d*d*.15),core=exp(-d*d*9.),edge=exp(-pow((d-.85)/.22,2.));
   vec3 rimC=mix(c,vec3(.72,.86,1.),.45);vec3 v=mix(c*1.08,rimC,smoothstep(.35,1.5,d));
-  if(k<.5){v=mix(vec3(1.,.5,.15),vec3(1.,.68,.52),smoothstep(.45,1.45,d));v=mix(v,vec3(1.,.82,.42),exp(-d*d*1.6)*.55);v=mix(v,vec3(1.,.95,.8),exp(-d*d*6.)*.45);}
-  else if(k<1.5){float sw=.5+.5*sin(ang*2.+d*5.-uT*.6);v=mix(v,vec3(.2,.78,.95),sw*body*.4);v=mix(v,vec3(.93,.98,1.),exp(-dot(lq-vec2(.2,-.08),lq-vec2(.2,-.08))*5.)*.75);}
-  else if(k<2.5){float st=pow(.5+.5*cos(ang*12.),5.)*exp(-d*d*9.);v=mix(v,vec3(1.,.95,.55),exp(-d*d*2.)*.6);v=mix(v,vec3(1.,.99,.88),exp(-d*d*7.)*.45);}
-  else if(k<3.5){float th=pow(.5+.5*sin((lq.x+lq.y*.6)*9.+sin(lq.y*6.+uT*.4)*1.5),6.)*body;v=mix(v,vec3(.78,1.,.9),exp(-d*d*2.4)*.55);}
-  else if(k<4.5){v=mix(v,vec3(.86,.88,1.),exp(-d*d*2.6)*.5);}
-  else if(k<5.5){v=mix(v,vec3(1.,.76,.88),edge*.55);v=mix(v,vec3(1.,.88,.95),exp(-d*d*5.)*.4);}
-  else if(k<6.5){v=mix(v,vec3(1.),exp(-d*d*3.5)*.3);}
-  else if(k<7.5){v=mix(vec3(1.,.66,.46),vec3(1.,.6,.62),smoothstep(.4,1.4,d));v=mix(v,vec3(1.,.84,.66),exp(-d*d*1.8)*.6);v=mix(v,vec3(1.,.96,.88),exp(-d*d*6.)*.45);}
-  else if(k<8.5){v=mix(vec3(.82,.86,1.),vec3(.86,.8,1.),smoothstep(.4,1.4,d));v=mix(v,vec3(.96,.98,1.),exp(-d*d*2.2)*.6);}
-  else{v=mix(v,vec3(1.),exp(-d*d*3.5)*.3);}
+  {vec3 pK,pB,pR;pal3(k,pK,pB,pR);/* three layers with uneven widths: a small bright heart, a wide body, a thin rim */v=mix(pK,pB,smoothstep(.0,.42,d));v=mix(v,pR,smoothstep(.95,1.45,d));}
   v=mix(v,vec3(1.),core*.1);
   float fr=b.z*(1.+gw*.8),ax=abs(q.x)/fr,ay=abs(q.y)/fr;
   /* a cross at heart, but alive: each of the four arms has its own length and breathes on its own */
