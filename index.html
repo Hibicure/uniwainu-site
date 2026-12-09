@@ -149,7 +149,7 @@ body.dockaway .meta,body.dockaway .head{opacity:0;pointer-events:none}.meta,.hea
 #uwf{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);text-align:center;font:12px 'Inter Tight',-apple-system,system-ui,sans-serif;color:rgba(40,40,48,.45);z-index:50}
 #uwf a{color:inherit}
 </style>
-</head>
+<style>*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}</style></head>
 <body>
 <canvas id="c"></canvas><canvas id="guide"></canvas>
 <div class="meta"><span>Nami</span><span class="pills"><button class="pill off" id="beam" aria-label="play">▶︎</button><button class="pill" id="bars">4 BAR</button><button class="pill" id="scale">MPNT</button><button class="pill" id="rndBtn" aria-label="shuffle"><svg class="tri" viewBox="0 0 20 18" width="17" height="15" aria-hidden="true"><circle cx="10" cy="6" r="5.2" fill="#fff" stroke="rgba(27,27,29,.45)" stroke-width=".9"/><circle cx="7" cy="11.5" r="5.2" fill="#fff" stroke="rgba(27,27,29,.45)" stroke-width=".9"/><circle cx="13" cy="11.5" r="5.2" fill="#fff" stroke="rgba(27,27,29,.45)" stroke-width=".9"/></svg><span>all</span></button><button class="pill" id="fadeBtn">FADE 20s</button><button class="pill" id="newBtn" aria-label="new">new</button><button class="pill" id="clear" aria-label="clear" style="display:none"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></span></div>
@@ -1043,5 +1043,5 @@ function memberFromDraft(d,target){let img=null;try{const e=EL.find(x=>x.id===ta
 </script>
 <div id="uwf">© Uniwa LLC · <a href="https://www.instagram.com/uniwainu/" target="_blank" rel="noopener">@uniwainu</a> · <a href="about.html">About</a></div>
 <script>addEventListener('pointerdown',()=>{const h=document.getElementById('uwh');if(h)h.style.opacity=0},{once:true})</script>
-</body>
+<script>/* stop iOS's long-press magnifier and copy menu on the field; links and buttons still work */addEventListener('touchstart',e=>{if(e.target.tagName==='CANVAS')e.preventDefault();},{passive:false});</script></body>
 </html>
