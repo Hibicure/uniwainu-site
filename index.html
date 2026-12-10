@@ -287,13 +287,13 @@ function addBlob(e,x,y,r){if(B.length>=16){const old=B.find(b=>!b.dying&&!b.grab
 function kick(b,amt,ang){b.sqv+=amt;if(ang!=null){b.dx=Math.cos(ang);b.dy=Math.sin(ang);}}
 function dissolve(b){if(b.dying)return;b.dying=true;b.grab=null;haptic('soft');ripple(b.x,b.y,.6);}
 (function seed(){
- /* one fixed picture: a big light, a middle one just touching it, a small one apart. Which elements appear is shuffled, never two of the same colour family. */
+ const s=clamp(W*.11,40,64);
+ /* one picture: three lights of the same size in a triangle at the middle of the screen. Which elements appear is shuffled, never two of the same colour family. */
  const FAM={fire:0,earth:0,aqua:1,ice:1,leaf:2,wind:2,void:3,metal:3,volt:4,bloom:5};
  const pool=EL.slice().sort(()=>Math.random()-.5),pick=[],used=new Set();
- for(const e of pool){if(used.has(FAM[e.id]))continue;used.add(FAM[e.id]);pick.push(e);if(pick.length===3)break;}
- const s=clamp(W*.11,40,64),x0=PM,x1=W-PM,y0=TOPPAD,y1=H-DOCK;
- const P=[[.42,.5,1.55],[.66,.64,.95],[.3,.82,.5]];
- P.forEach((p,i)=>{const b=addBlob(pick[i],x0+(x1-x0)*p[0],y0+(y1-y0)*p[1],s*p[2]);b.vx=(Math.random()-.5)*.25;b.vy=(Math.random()-.5)*.25;});})();
+ for(const e of pool){const f=(e.id in FAM)?FAM[e.id]:e.id;if(used.has(f))continue;used.add(f);pick.push(e);if(pick.length===3)break;}
+ const P=[[.5,.37],[.31,.54],[.69,.54]];
+ P.forEach((p,i)=>{if(!pick[i])return;const b=addBlob(pick[i],W*p[0],H*p[1],s*1.15);b.tr=s*1.15;b.vx=(Math.random()-.5)*.25;b.vy=(Math.random()-.5)*.25;});})();
 
 const RP=[],TOUCH=new Map();function ripple(x,y,amp){RP.push({x,y,r:0,amp:amp||1});if(RP.length>4)RP.shift();}
 
