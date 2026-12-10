@@ -309,7 +309,7 @@ function ensureAudio(){if(!ac){const AC=window.AudioContext||window.webkitAudioC
   dlyIn.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(master);
   noiseB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const nd=noiseB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   try{const sb=ac.createBuffer(1,2205,22050);const a=new Audio(URL.createObjectURL(wavBlob(sb)));a.loop=true;a.volume=.01;a.play().catch(()=>{});}catch(e){}}
- decodePending();if(ac.state!=='running')ac.resume().catch(()=>{});return true;}
+ decodePending();if(ac.state!=='running')ac.resume().catch(()=>{});/* play through the silent switch (Safari): say this page plays music, once sound is already running */try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(_){}return true;}
 function wavBlob(b){const len=b.length,ab=new ArrayBuffer(44+len*2),v=new DataView(ab),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,b.sampleRate,true);v.setUint32(28,b.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);return new Blob([ab],{type:'audio/wav'});}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
