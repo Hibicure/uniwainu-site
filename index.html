@@ -289,12 +289,17 @@ function kick(b,amt,ang){b.sqv+=amt;if(ang!=null){b.dx=Math.cos(ang);b.dy=Math.s
 function dissolve(b){if(b.dying)return;b.dying=true;b.grab=null;haptic('soft');ripple(b.x,b.y,.6);}
 (function seed(){
  const s=clamp(W*.11,40,64);
- /* one picture: three lights of the same size in a triangle at the middle of the screen. Which elements appear is shuffled, never two of the same colour family. */
+ /* one picture: three lights in a triangle, sized and spaced the way the owner liked (same rules as the app). Which elements appear is shuffled, never two of the same colour family. */
  const FAM={fire:0,earth:0,aqua:1,ice:1,leaf:2,wind:2,void:3,metal:3,volt:4,bloom:5};
  const pool=EL.slice().sort(()=>Math.random()-.5),pick=[],used=new Set();
  for(const e of pool){const f=(e.id in FAM)?FAM[e.id]:e.id;if(used.has(f))continue;used.add(f);pick.push(e);if(pick.length===3)break;}
- const P=[[.5,.37],[.31,.54],[.69,.54]],VH=Math.min(H,(window.visualViewport&&visualViewport.height)||innerHeight);
- P.forEach((p,i)=>{if(!pick[i])return;const b=addBlob(pick[i],W*p[0],VH*p[1],s*1.15);b.tr=s*1.15;b.vx=(Math.random()-.5)*.25;b.vy=(Math.random()-.5)*.25;});})();
+ const VH=Math.min(H,(window.visualViewport&&visualViewport.height)||innerHeight),RN=Math.random;
+ /* the balance the owner liked: a triangle; the biggest light 100, the others about 84-97 and 73-90 (never one tiny one, never all exactly equal); smaller sets sit further apart, and they never touch or bunch in the middle */
+ /* from the owner's hearts: mostly near-equal (100 : 90-97 : 86-93), sometimes two big and one smaller (100:95:75) or one big and two small (100:68:64); never all exactly equal, never steps down */
+ const sc=.58+RN()*.18,md=RN();let rr=md<.72?[1,.9+RN()*.07,.86+RN()*.07]:md<.86?[1,.93+RN()*.04,.72+RN()*.06]:[1,.66+RN()*.05,.62+RN()*.05];rr=rr.sort((a,b)=>b-a);if(rr[0]-rr[2]<.05)rr[2]=rr[0]-.05-RN()*.04;rr=rr.sort(()=>RN()-.5);
+ const SZ=rr.map(x=>x*sc);let L=W*(.42+.14*(.92-sc)/.32)*(.95+RN()*.1);for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)L=Math.max(L,s*(SZ[i]+SZ[j])*3.1);
+ const R0=L/Math.sqrt(3),up=RN()<.35,rot=(RN()-.5)*24,P=[0,1,2].map(i=>{const t=((up?-90:90)+i*120+rot)*Math.PI/180;return [.5+R0*Math.cos(t)/W,.47+R0*Math.sin(t)/VH];});
+ P.forEach((p,i)=>{if(!pick[i])return;const r=s*SZ[i];const b=addBlob(pick[i],W*p[0],VH*p[1],r);b.tr=r;b.vx=(Math.random()-.5)*.25;b.vy=(Math.random()-.5)*.25;});})();
 
 const RP=[],TOUCH=new Map();function ripple(x,y,amp){RP.push({x,y,r:0,amp:amp||1});if(RP.length>4)RP.shift();}
 
